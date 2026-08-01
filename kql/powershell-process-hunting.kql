@@ -1,0 +1,13 @@
+// PowerShell process activity on the lab endpoint
+DeviceProcessEvents
+| where Timestamp > ago(30m)
+| where DeviceName =~ "VM-SC200-WIN11"
+| where FileName in~ ("powershell.exe", "pwsh.exe")
+| project
+    Timestamp,
+    DeviceName,
+    FileName,
+    ProcessCommandLine,
+    InitiatingProcessFileName,
+    AccountName
+| order by Timestamp desc
